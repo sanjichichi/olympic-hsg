@@ -3,13 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phú Đình Edu - Trang chủ</title>
+    <title>Olympic Học sinh Giỏi</title>
 
   <link
 rel="stylesheet"
 href="css/style-old.css">
 <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+<style id="phudinh-tuyentruyen-popup-css">
+.pd-tt-overlay{position:fixed;inset:0;z-index:99999;background:rgba(8,20,35,.66);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.pd-tt-overlay.is-open{display:flex}
+.pd-tt-modal{position:relative;width:min(1200px,100vw);max-height:94vh;display:flex;align-items:center;justify-content:center;animation:pdTTIn .28s ease-out}
+.pd-tt-poster{display:block;width:100%;max-height:90vh;object-fit:contain;border:5px solid #fff;border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.38)}
+.pd-tt-close{position:absolute;right:-12px;top:-12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#263238;font-size:30px;line-height:1;box-shadow:0 4px 16px #0004;cursor:pointer;z-index:2}
+.pd-tt-actions{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;padding:0 18px}
+.pd-tt-action{display:inline-flex;align-items:center;justify-content:center;padding:12px 25px;border-radius:999px;background:#ffe500;color:#8d160d;font-weight:800;text-decoration:none;box-shadow:0 5px 18px #0004}
+@media(max-width:600px){.pd-tt-overlay{padding:12px}.pd-tt-modal{width:min(94vw,460px)}.pd-tt-poster{border-width:3px;border-radius:14px}.pd-tt-close{right:-5px;top:-5px;width:40px;height:40px;font-size:26px}.pd-tt-actions{bottom:12px}.pd-tt-action{padding:10px 20px;font-size:14px}}
+
+.pd-tt-audio-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:2px solid #fff;border-radius:999px;background:#a90000;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 5px 18px #0004}
+.pd-tt-actions{gap:10px;flex-wrap:wrap}
+.pd-tt-audio-btn[hidden]{display:none}
+@media(max-width:600px){.pd-tt-audio-btn{padding:10px 15px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pd-tt-modal{animation:none}}
+</style>
+
 </head>
 
 <body>
@@ -36,6 +54,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         <a href="ban-kem-ban.html">Học cùng bạn</a>
 
         <a href="clb.html">CLB năng khiếu</a>
+
     </div>
 
     <div class="menu-user">
@@ -111,15 +130,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
     <h3>📢 THÔNG BÁO NHANH</h3>
 
-    <p>📌 Khai mạc các kỳ ôn tập năm học 2026-2027.</p>
+    <p>📌 Khai mạc các kỳ ôn tập năm học 2026-2027</p>
 
-     <p>📌 Ra mắt các câu lạc bộ và công bố kế hoạch hoạt động 2026-2027.</p>
-    
-    <p>📌 Mở thi đầu vào và phân hoá năng lực (Trước mắt thử nghiệm cho khối 9).</p>
+    <p>📌 Mở thi đầu vào và phân hoá năng lực</p>
 
-    <p>📌 Luyện tập theo cấp độ và chuẩn bị cho đấu trường.</p>
-
-     <p>📌 Trải nghiệm, học tập lịch sử địa phương và lắng nghe các giai điệu tự hào.</p>
+    <p>📌 Luyện tập theo cấp độ và chuẩn bị cho đấu trường</p>
 
 </div>
 
@@ -137,15 +152,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
     <h3>📅 SẮP DIỄN RA</h3>
 
-    <p>📌15/10/2026 - Thành lập các câu lạc bộ. </p>
+    <p>15/10/2026 - Olympic Toán </p>
 
-    <p>📌05/11/2026 - Thử nghiệm dự án, sử dụng đề Ngữ văn 9.</p>
+    <p>1/10/2026 - Olympic Ngữ văn 9</p>
 
-    <p>📌10/11/2026 - Chuyên môn họp và đánh giá hiệu quả dự án, bộ phận kĩ thuật sửa và hoàn thiện các lỗi hệ thống.</p>
+    <p>17/10/2026 - Olympic Tiếng Anh </p>
 
-    <p>📌Từ tháng 12 - Tổ chức luân phiên các khối lớp, các môn học. </p>
-
-    <p>📌Các em học sinh theo dõi theo thông báo từ nhà trường và giáo viên phụ trách môn học, khối lớp. </p>
+    <p>20/10/2026 - Olympic Sinh học </p>
 
 </div>
 
@@ -259,18 +272,18 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <div class="news-box">
 
         <div class="news-item">
-            <span class="date">01/9/2026</span>
-            <p>Triển khai dự án Ôn luyện trực tuyến năm học 2026 - 2027.</p>
+            <span class="date">10/10/2026</span>
+            <p>Triển khai dự án Ôn luyện trưc tuyến năm học 2026 - 2027.</p>
         </div>
 
         <div class="news-item">
-            <span class="date">05/11/2026</span>
-            <p>Thử nghiệm phân hoá, ôn tập và tổ chức các cuộc thi đấu trường.</p>
+            <span class="date">15/10/2026</span>
+            <p>Phân hoá, ôn tập và tổ chức các cuộc thi đấu trường.</p>
         </div>
 
         <div class="news-item">
             <span class="date">20/10/2026</span>
-            <p>Đánh giá kết quả, định hướng ôn tập.</p>
+            <p>Đánh giá kết quả và trao phần thưởng, định hướng ôn tập.</p>
         </div>
 
     </div>
@@ -340,11 +353,40 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     </a>
 
 </section>
+
+<section class="achievement-section">
+
+    <h2>📚 CHỦ ĐIỂM, CHUYÊN ĐỀ THÁNG</h2>
+
+    <a href="tuyentruyen_sua.html"
+       class="heritage-link music-link">
+
+        <div class="heritage-image music-image">
+            <img src="anhnen/baner-giaoduc.png"
+                 alt="Chủ điểm, chuyên đề tháng">
+        </div>
+
+        <div class="heritage-content">
+            <span class="heritage-label">GÓC TUYÊN TRUYỀN VÀ GIÁO DỤC</span>
+
+            <h3>Chủ điểm, chuyên đề tháng</h3>
+
+            <p>
+                Cùng tìm hiểu các chủ điểm giáo dục, chuyên đề theo tháng,
+                những sự kiện lịch sử và hoạt động ý nghĩa của nhà trường.
+            </p>
+
+            <span class="heritage-button">📖 Khám phá ngay →</span>
+        </div>
+
+    </a>
+
+</section>
 </div>
 
 <section class="people-section">
 
-    <h2>🏆 HỌC SINH TIÊU BIỂU VÀ GIÁO VIÊN PHỤ TRÁCH NĂM HỌC 2025-2026</h2>
+    <h2>🏆 HỌC SINH TIÊU BIỂU VÀ GIÁO VIÊN PHỤ TRÁCH</h2>
 
     <div class="people-carousel">
 
@@ -435,7 +477,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
               <div class="person-card">
                 <img src="anhnen/haolinh.jpg" alt="Thầy Hào, cô Linh">
                 <div class="people-info">
-                    <h3> cô Lý Thị Linh</h3>
+                    <h3>Thầy Hào, cô Lý Linh</h3>
                     <p>Giáo viên phụ trách</p>
                     <p>CLB Nghiên cứu khoa học</p>
                 </div>
@@ -483,24 +525,26 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <div class="footer-content">
 
         <h3>🏆 Phú Đình Edu-Ôn tập trực tuyến</h3>
-        <p>(Dự án KHKT dự thi KHKT cấp tỉnh dành cho học sinh Trung học năm 2026-2027)</p>
-        <p>Hệ thống Edu thông minh - Trường THCS Phú Đình</p>      
+
+        <p>Hệ thống Edu thông minh - Trường THCS Phú Đình (Dự án dự thi KHKT năm 2026)</p>      
         <p>Địa chỉ: Xóm Trung Tâm (Trụ sở chính) và Xóm Điềm Mặc (Phân hiệu), xã Phú Đình, tỉnh Thái Nguyên, Việt Nam</p>
 
         <p>
             👨‍💻 Phụ trách hướng dẫn Thiết kế & Phát triển:
-            <strong>Bàng Tiến Hào, SĐT: 0983523791, Email: sanjichichi2016@gmail.com, Lý Thị Linh, SĐT: 0989554000, Email: linhlinh29t@gmail.com</strong>
+            <strong>Bàng Tiến Hào, SĐT: 0983523791, Email: sanjichichi2016@gmail.com</strong>
         </p>
+
         <p>
-            👨‍💻 Học sinh thực hiện:
-            <strong>Ma Thị Như Quỳnh, Lớp 9A4 - Phùng Thị Tường Lam, Lớp 8A5</strong>
+            Nhóm thực hiện:
+            <strong>Trương Anh Thư - Ma Thị Như Quỳnh, Lớp 9A4, Trường THCS Phú Đình</strong>
         </p>
+
         <p>
             © 2026 Bản quyền thuộc Trường THCS Phú Đình
         </p>
 
         <p class="version">
-            Phiên bản <strong>Version V4.1</strong>
+            Phiên bản <strong>Version 1.1</strong>
         </p>
 
     </div>
@@ -1519,5 +1563,83 @@ document.addEventListener(
 );
 
 </script>
+
+<div class="pd-tt-overlay" id="pdTuyenTruyenPopup" role="dialog" aria-modal="true" aria-label="Thông báo tuyên truyền của nhà trường">
+  <div class="pd-tt-modal">
+    <button class="pd-tt-close" id="pdTuyenTruyenClose" type="button" aria-label="Đóng thông báo">&times;</button>
+    <img class="pd-tt-poster" src="anhnen/baner-tuyentruyn.png" alt="Chuyên đề tuyên truyền kỷ niệm 80 năm Ngày Toàn quốc kháng chiến và hướng tới 80 năm Bác Hồ về ATK Định Hóa">
+    <div class="pd-tt-actions">
+      <button class="pd-tt-audio-btn" id="pdTuyenTruyenAudioBtn" type="button" hidden>🔊 BẬT ÂM THANH</button>
+      <a class="pd-tt-action" id="pdTuyenTruyenGo" href="tuyentruyen.html">TÌM HIỂU NGAY&nbsp; ›</a>
+    </div>
+  </div>
+</div>
+<audio id="pdTuyenTruyenAudio" preload="auto">
+  <source src="media/loikeugoi.mp3" type="audio/mpeg">
+</audio>
+<script id="phudinh-tuyentruyen-popup-js">
+(function(){
+  const overlay=document.getElementById('pdTuyenTruyenPopup');
+  const closeBtn=document.getElementById('pdTuyenTruyenClose');
+  const audio=document.getElementById('pdTuyenTruyenAudio');
+  const audioBtn=document.getElementById('pdTuyenTruyenAudioBtn');
+  const goBtn=document.getElementById('pdTuyenTruyenGo');
+  if(!overlay||!closeBtn||!audio)return;
+
+  // Chỉ hiện một lần trong một phiên tab. Quay lại Trang chủ trong phiên này sẽ không hiện lại.
+  const sessionKey='phuDinhEdu_tuyenTruyen_popup_seen_session';
+  if(sessionStorage.getItem(sessionKey)!=='1'){
+    window.addEventListener('load',()=>{
+      overlay.classList.add('is-open');
+      const playPromise=audio.play();
+      if(playPromise && typeof playPromise.then==='function'){
+        playPromise.then(()=>{
+          if(audioBtn) audioBtn.hidden=true;
+        }).catch(()=>{
+          // Trình duyệt có thể chặn tự phát âm thanh; người dùng có thể bật bằng nút.
+          if(audioBtn) audioBtn.hidden=false;
+        });
+      }
+    },{once:true});
+  }
+
+  function markSeen(){
+    sessionStorage.setItem(sessionKey,'1');
+  }
+  function stopAudio(){
+    audio.pause();
+    audio.currentTime=0;
+  }
+  function closePopup(){
+    markSeen();
+    overlay.classList.remove('is-open');
+    stopAudio();
+  }
+
+  closeBtn.addEventListener('click',closePopup);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closePopup();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&overlay.classList.contains('is-open'))closePopup();
+  });
+
+  if(audioBtn){
+    audioBtn.addEventListener('click',()=>{
+      audio.play().then(()=>{
+        audioBtn.hidden=true;
+      }).catch(()=>{
+        audioBtn.hidden=false;
+      });
+    });
+  }
+  if(goBtn){
+    goBtn.addEventListener('click',()=>{
+      markSeen();
+      stopAudio();
+    });
+  }
+  audio.addEventListener('ended',()=>{ if(audioBtn) audioBtn.hidden=false; });
+})();
+</script>
+
 </body>
 </html>
