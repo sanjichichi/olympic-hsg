@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a90000">
+<title>Chuyên đề tuyên truyền – Phú Đình Edu</title>
+<style>
+:root{--red:#a90000;--deep:#710000;--gold:#f5c64b;--ink:#252525;--cream:#fff8ed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff8f0}
+a{color:inherit}
+.topbar{min-height:76px;background:linear-gradient(100deg,#b80000,#790000);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px clamp(16px,4vw,54px)}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:21px}
+.brand-mark{width:48px;height:48px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.brand small{display:block;font-size:12px;font-weight:500;margin-top:4px}
+.topnav{display:flex;gap:22px;flex-wrap:wrap;font-weight:700}
+.topnav a{text-decoration:none}
+.hero{position:relative;min-height:clamp(480px,58vw,760px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:
+linear-gradient(90deg,rgba(30,0,0,.68),rgba(70,0,0,.24),rgba(30,0,0,.58)),
+url('anhnen/baner-tuyentruyen1.png') center 34%/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(55,0,0,.72),transparent 58%)}
+.hero-content{position:relative;z-index:1;color:#fff;padding:55px 20px;max-width:1100px;text-shadow:0 3px 12px #300}
+.kicker{display:inline-block;border:1px solid #ffe5a0;background:#a90000d9;border-radius:999px;padding:9px 18px;font-size:clamp(12px,1.5vw,16px);font-weight:800;letter-spacing:1px}
+.hero h1{font-size:clamp(32px,6vw,72px);line-height:1.08;margin:22px 0 14px;text-transform:uppercase}
+.hero p{font-size:clamp(16px,2vw,23px);font-weight:700;line-height:1.5;margin:0 auto 25px;max-width:850px}
+.hero-btn{display:inline-block;background:#ffe12d;color:#8b1000;text-decoration:none;font-weight:900;padding:15px 28px;border-radius:999px;box-shadow:0 6px 20px #0005}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-58px;position:relative;z-index:3}
+.tab{background:#fff;border:1px solid #f0d7c5;border-radius:14px;padding:17px 10px;text-align:center;text-decoration:none;box-shadow:0 8px 24px #5b1b1018;font-weight:800}
+.tab span{display:block;font-size:27px;margin-bottom:7px}
+.section-title{color:#a40000;font-size:clamp(24px,3vw,34px);margin:42px 0 18px}
+.intro{background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:22px 24px;line-height:1.75;box-shadow:0 5px 20px #6d2a1010}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.topic{background:#fff;border-radius:16px;padding:22px;border:1px solid #f0dfcf;box-shadow:0 6px 20px #6d2a1010}
+.topic h3{color:#a40000;margin:0 0 10px;font-size:21px;line-height:1.4}
+.date{color:#9a6500;font-weight:800;margin-bottom:12px}
+.topic p{line-height:1.75;margin:8px 0}
+.quote{margin:16px 0;padding:14px 18px;background:#fff5dc;border-left:4px solid #d8a52d;font-weight:700;color:#762000}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.resource{background:#fff;border-radius:14px;padding:20px;border:1px solid #f0dfcf}
+.resource .emoji{font-size:34px}
+.resource h3{color:#a40000;margin:10px 0}
+.resource p{line-height:1.6;margin-bottom:0}
+.quiz{background:#fff;border-radius:16px;padding:22px;border:1px solid #f0dfcf}
+.quiz button{border:1px solid #d8c6b7;background:#fff;padding:11px 14px;border-radius:9px;margin:6px;cursor:pointer}
+.quiz button:hover{background:#fff1d0}
+#quizFeedback{font-weight:700;margin-top:12px}
+footer{background:#650000;color:#fff;text-align:center;padding:24px 15px;line-height:1.7}
+@media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.topnav{gap:14px;font-size:14px}.hero{min-height:510px;background-position:center}.tabs{grid-template-columns:repeat(2,1fr);margin-top:-35px}.tabs .tab:last-child{grid-column:1/-1}.topic-grid,.resources{grid-template-columns:1fr}main{padding-inline:14px}.topic{padding:18px}}
+
+/* Thư viện video và album ảnh hoạt động của nhà trường */
+.content-note{background:#fff8df;border:1px solid #f0d58b;border-radius:12px;padding:14px 16px;line-height:1.6;color:#684b12}
+.video-grid,.album-grid,.document-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.video-card,.photo-card,.document-card{background:#fff;border:1px solid #efdfd0;border-radius:15px;overflow:hidden;box-shadow:0 6px 18px #6d2a1010}
+.video-frame{aspect-ratio:16/9;background:#211b18;display:grid;place-items:center}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-placeholder{color:#fff;text-align:center;padding:20px;line-height:1.6}
+.video-info,.document-info{padding:15px}
+.video-info h3,.document-info h3{color:#a40000;margin:0 0 8px;font-size:18px}
+.video-info p,.document-info p{line-height:1.55;margin:0 0 10px}
+.photo-card{cursor:pointer;text-align:left;padding:0;color:inherit}
+.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-caption{padding:11px 13px;font-weight:700;line-height:1.4}
+.photo-caption small{display:block;color:#806b5a;font-weight:400;margin-top:4px}
+.document-card{display:flex;gap:13px;padding:17px;align-items:flex-start}
+.document-icon{font-size:30px;flex:0 0 auto}
+.document-card a{display:inline-block;color:#a40000;font-weight:800;text-decoration:none;margin-top:5px}
+.document-card a:hover{text-decoration:underline}
+.empty-state{background:#fff;border:1px dashed #d9bca7;border-radius:14px;padding:24px;text-align:center;color:#745f50;line-height:1.65;grid-column:1/-1}
+.lightbox{position:fixed;inset:0;background:#080808eF;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:82vh;object-fit:contain;border-radius:10px}
+.lightbox-close{position:absolute;right:22px;top:14px;border:0;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}
+.lightbox-caption{position:absolute;bottom:18px;color:#fff;text-align:center;max-width:90vw}
+@media(max-width:760px){.video-grid,.album-grid,.document-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.video-grid,.album-grid,.document-grid{grid-template-columns:1fr}.document-card{padding:14px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">🌿</div><div>PHÚ ĐÌNH EDU<small>TRƯỜNG THCS PHÚ ĐÌNH</small></div></div>
+  <nav class="topnav"><a href="index.html">⌂ Trang chủ</a><a href="#gioithieu">Giới thiệu</a><a href="#video">Video</a><a href="#hoatdong">Hoạt động nhà trường</a><a href="#tracnghiem">Trắc nghiệm</a></nav>
+</header>
+
+<section class="hero" aria-label="Chuyên đề tuyên truyền giáo dục truyền thống">
+  <div class="hero-content">
+    <div class="kicker">CHUYÊN ĐỀ TUYÊN TRUYỀN – GIÁO DỤC TRUYỀN THỐNG</div>
+    <h1>Tự hào truyền thống<br>quê hương cách mạng</h1>
+    <p>Kỷ niệm 80 năm Ngày Toàn quốc kháng chiến (19/12/1946 – 19/12/2026)<br>
+    Hướng tới 80 năm Bác Hồ về ATK Định Hóa (20/5/1947 – 20/5/2027)</p>
+    <a class="hero-btn" href="#gioithieu">KHÁM PHÁ CHUYÊN ĐỀ ↓</a>
+  </div>
+</section>
+
+<main>
+  <nav class="tabs" aria-label="Danh mục nội dung">
+    <a class="tab" href="#gioithieu"><span>📖</span>Giới thiệu</a>
+    <a class="tab" href="#hoatdong"><span>🌟</span>Hoạt động nhà trường</a>
+    <a class="tab" href="#video"><span>▶️</span>Video tư liệu</a>
+    <a class="tab" href="#tracnghiem"><span>🏆</span>Trắc nghiệm</a>
+  </nav>
+
+  <section id="gioithieu">
+    <h2 class="section-title">Thông điệp của nhà trường</h2>
+    <div class="intro">
+      <p>Lịch sử dân tộc Việt Nam được viết nên bằng lòng yêu nước, ý chí độc lập, tinh thần đoàn kết và sự hy sinh của nhiều thế hệ. Tìm hiểu những dấu mốc lịch sử trọng đại giúp học sinh thêm tự hào về quê hương, biết ơn các thế hệ đi trước và có trách nhiệm học tập, rèn luyện, xây dựng đất nước.</p>
+      <p>Thông qua chuyên đề này, Trường THCS Phú Đình mong muốn mỗi học sinh chủ động tìm hiểu lịch sử địa phương, lịch sử dân tộc; biết trân trọng, gìn giữ và lan tỏa những giá trị truyền thống cách mạng của quê hương ATK Định Hóa.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Hai dấu mốc lịch sử đáng nhớ</h2>
+    <div class="topic-grid">
+      <article class="topic">
+        <div class="date">19/12/1946 – 19/12/2026</div>
+        <h3>80 năm Ngày Toàn quốc kháng chiến</h3>
+        <p>Sau thắng lợi của Cách mạng tháng Tám năm 1945, nước Việt Nam Dân chủ Cộng hòa ra đời, mở ra kỷ nguyên độc lập, tự do cho dân tộc. Tuy nhiên, chính quyền cách mạng còn non trẻ phải đối mặt với muôn vàn khó khăn. Thực dân Pháp ngày càng đẩy mạnh âm mưu xâm lược nước ta một lần nữa. Mặc dù Chính phủ Việt Nam đã kiên trì đấu tranh bằng con đường hòa bình, thực hiện nhiều biện pháp nhân nhượng có nguyên tắc, nhưng thực dân Pháp vẫn liên tiếp gây hấn, khiến tình hình ngày càng căng thẳng.</p>
+        <p>Trước tình thế không thể tiếp tục nhân nhượng, đêm ngày 19/12/1946, cuộc kháng chiến toàn quốc chống thực dân Pháp bùng nổ. Chủ tịch Hồ Chí Minh ra Lời kêu gọi Toàn quốc kháng chiến, chính thức hiệu triệu đồng bào cả nước đứng lên bảo vệ nền độc lập vừa giành được.</p>
+        <p>Lời kêu gọi Toàn quốc kháng chiến là văn kiện lịch sử quan trọng, thể hiện rõ ý chí quyết tâm bảo vệ độc lập, chủ quyền và tự do của dân tộc Việt Nam.</p>
+        <p>Với lời văn giản dị, ngắn gọn nhưng đanh thép, Chủ tịch Hồ Chí Minh khẳng định quyết tâm sắt đá của toàn dân tộc:</p>
+        <div class="quote">“Thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.”</div>
+         <p>Người kêu gọi toàn thể đồng bào Việt Nam, không phân biệt nam nữ, già trẻ, tôn giáo, đảng phái, dân tộc, hãy đứng lên kháng chiến. Mỗi người dân, tùy theo khả năng và điều kiện của mình, đều có thể góp sức bảo vệ Tổ quốc.</p>
+          <p>Lời kêu gọi đã thể hiện tư tưởng kháng chiến toàn dân, khơi dậy lòng yêu nước, tinh thần đoàn kết và ý chí vượt qua mọi khó khăn, thử thách.</p>
+           <p>Ngay sau Lời kêu gọi của Chủ tịch Hồ Chí Minh, quân và dân cả nước đồng loạt đứng lên chiến đấu. Tại Hà Nội, quân dân Thủ đô mở đầu cuộc chiến đấu quyết liệt, giam chân quân Pháp trong thành phố, tạo điều kiện để các cơ quan Trung ương và lực lượng kháng chiến rút lên căn cứ địa an toàn.</p>
+            <p>Cuộc kháng chiến nhanh chóng lan rộng ra các địa phương trên cả nước. Với đường lối kháng chiến toàn dân, toàn diện, trường kỳ và dựa vào sức mình là chính, nhân dân Việt Nam từng bước vượt qua những khó khăn, thử thách, làm nên những thắng lợi quan trọng.</p>
+          <p>Đặc biệt, căn cứ địa Việt Bắc, trong đó có ATK Định Hóa, Thái Nguyên, trở thành địa bàn chiến lược quan trọng, nơi Chủ tịch Hồ Chí Minh, Trung ương Đảng và Chính phủ lãnh đạo cuộc kháng chiến. Mảnh đất quê hương Phú Đình cũng lưu giữ nhiều dấu tích của thời kỳ lịch sử đặc biệt ấy.</p>
+          <p>Ngày Toàn quốc kháng chiến 19/12/1946 là dấu mốc quan trọng trong lịch sử đấu tranh bảo vệ độc lập dân tộc. Sự kiện khẳng định quyết tâm của nhân dân Việt Nam không khuất phục trước mọi thế lực xâm lược, đồng thời thể hiện sức mạnh của khối đại đoàn kết toàn dân tộc.</p>
+          <p>Lời kêu gọi Toàn quốc kháng chiến không chỉ có giá trị cổ vũ tinh thần trong những ngày đầu kháng chiến mà còn để lại bài học sâu sắc về lòng yêu nước, tinh thần tự lực, tự cường, ý chí độc lập và trách nhiệm của mỗi người đối với vận mệnh đất nước.</p>
+          <p>Ngày kỷ niệm là dịp để ôn lại tinh thần yêu nước, ý chí kiên cường, sức mạnh đại đoàn kết toàn dân tộc và giá trị của hòa bình hôm nay.</p>
+      </article>
+      <article class="topic">
+        <div class="date">20/5/1947 – 20/5/2027</div>
+        <h3>80 năm Bác Hồ về ATK Định Hóa</h3>
+        <p>Sau thắng lợi của Cách mạng tháng Tám năm 1945, nước Việt Nam Dân chủ Cộng hòa ra đời. Tuy nhiên, nền độc lập vừa giành được đứng trước muôn vàn khó khăn, thử thách. Cuối năm 1946, khi cuộc kháng chiến toàn quốc bùng nổ, Chủ tịch Hồ Chí Minh cùng Trung ương Đảng, Chính phủ và các cơ quan Trung ương chuyển lên căn cứ địa Việt Bắc, xây dựng An toàn khu (ATK), chuẩn bị cho cuộc kháng chiến lâu dài chống thực dân Pháp.</p>
+        <p>Ngày 20/5/1947, Chủ tịch Hồ Chí Minh đến đồi Khau Tý, xã Điềm Mặc, huyện Định Hóa, tỉnh Thái Nguyên. Sự kiện này đánh dấu một mốc son đặc biệt trong lịch sử quê hương cách mạng. Từ đây, ATK Định Hóa trở thành một trong những trung tâm quan trọng của căn cứ địa Việt Bắc, nơi Bác Hồ, Trung ương Đảng và Chính phủ sống, làm việc, lãnh đạo cuộc kháng chiến chống thực dân Pháp.</p>
+        <p>Chính tại nơi đây, Bác đã viết bài thơ "Cảnh khuya" nổi tiếng:</p>
+        <div class="quote">“Tiếng suối trong như tiếng hát xa,</div>
+        <div class="quote">Trăng lồng cổ thụ bóng lồng hoa.</div>
+        <div class="quote">Cảnh khuya như vẽ người chưa ngủ,</div>
+        <div class="quote">Chưa ngủ vì lo nỗi nước nhà.”</div>
+        <p>Trên mảnh đất Định Hóa, nhiều địa danh đã đi vào lịch sử dân tộc. Đồi Khau Tý là nơi Bác đặt chân đến đầu tiên và làm việc trong năm 1947. Đặc biệt, trên địa bàn xã Phú Đình có các địa danh lịch sử như Tỉn Keo, Khuôn Tát, Đèo De – những nơi gắn bó với cuộc sống, hoạt động cách mạng của Chủ tịch Hồ Chí Minh và các cơ quan Trung ương trong những năm kháng chiến.</p>
+        <p>Tại đồi Tỉn Keo, ngày 6/12/1953, Chủ tịch Hồ Chí Minh chủ trì cuộc họp Bộ Chính trị, quyết định mở Chiến dịch Điện Biên Phủ. Đây là một quyết định chiến lược quan trọng, góp phần tạo nên thắng lợi lịch sử ngày 7/5/1954, kết thúc cuộc kháng chiến chống thực dân Pháp. Những lán nhỏ giữa núi rừng, con suối Khuôn Tát, đồi Tỉn Keo và những địa danh quanh Đèo De hôm nay vẫn lưu giữ những dấu ấn sâu đậm về một thời kỳ lịch sử hào hùng.</p>
+        <p>ATK Định Hóa không chỉ là căn cứ địa kháng chiến mà còn là biểu tượng của tinh thần yêu nước, ý chí độc lập, sức mạnh đoàn kết và sự chở che của đồng bào các dân tộc Việt Bắc đối với cách mạng. Những di tích lịch sử nơi đây là minh chứng sinh động cho sự lãnh đạo của Đảng, Chủ tịch Hồ Chí Minh và những đóng góp to lớn của nhân dân trong sự nghiệp đấu tranh giải phóng dân tộc.</p>
+         <p>Hướng tới kỷ niệm 80 năm ngày Chủ tịch Hồ Chí Minh cùng Trung ương Đảng, Chính phủ về ATK Định Hóa (20/5/1947 – 20/5/2027), cán bộ, giáo viên và học sinh Trường THCS Phú Đình càng thêm tự hào khi được học tập, công tác và trưởng thành trên mảnh đất giàu truyền thống cách mạng. Đây là dịp để mỗi người cùng ôn lại lịch sử, tri ân các thế hệ đi trước, nâng cao ý thức bảo tồn và phát huy giá trị các di tích lịch sử quê hương.</p>
+          <p>Tự hào được sống trên quê hương in dấu chân Bác – mỗi thầy cô giáo, mỗi học sinh hôm nay hãy biến niềm tự hào ấy thành hành động thiết thực: học tập tốt, rèn luyện tốt, giữ gìn di sản và chung tay xây dựng Phú Đình ngày càng giàu đẹp, văn minh.</p>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="video">
+    <h2 class="section-title">Phim tư liệu – Video sự kiện</h2>
+    <p class="content-note">Các video được nhúng trực tiếp từ YouTube. Khi bổ sung video, chỉ cần thêm tiêu đề và đường link vào danh sách <strong>VIDEO_TU_LIEU</strong> ở cuối tệp HTML.</p>
+    <div class="video-grid" id="videoGallery"></div>
+  </section>
+
+  <section id="hoatdong">
+    <h2 class="section-title">Hoạt động của nhà trường</h2>
+    <div class="intro">
+      <p><strong>Tự hào truyền thống – Tiếp bước cha anh.</strong></p>
+      <p>Hướng tới kỷ niệm 80 năm Ngày Toàn quốc kháng chiến (19/12/1946 – 19/12/2026) và hướng tới kỷ niệm 80 năm ngày Chủ tịch Hồ Chí Minh về ATK Định Hóa (1947 – 2027), Trường THCS Phú Đình triển khai các hoạt động tuyên truyền, giáo dục truyền thống cách mạng, góp phần bồi đắp lòng yêu nước, niềm tự hào dân tộc và ý thức trách nhiệm cho cán bộ, giáo viên, nhân viên và học sinh.</p>
+      <p>Thông qua sinh hoạt dưới cờ, chuyên đề tìm hiểu lịch sử địa phương, hoạt động trải nghiệm, tham quan địa chỉ đỏ và các phong trào thi đua, nhà trường mong muốn đưa những giá trị lịch sử đến gần hơn với mỗi học sinh. Qua đó, giúp các em hiểu thêm về truyền thống quê hương cách mạng Phú Đình – Định Hóa, trân trọng những hy sinh của các thế hệ cha anh và nỗ lực học tập, rèn luyện để xây dựng quê hương ngày càng giàu đẹp.</p>
+      <p><strong>Mỗi hoạt động là một bài học lịch sử sống động; mỗi hình ảnh là một dấu ấn đẹp trong hành trình giáo dục truyền thống của thầy và trò Trường THCS Phú Đình.</strong></p>
+    </div>
+
+    <h2 class="section-title">Khoảnh khắc hoạt động – Dấu ấn Phú Đình Edu</h2>
+    <p class="content-note">Những hình ảnh ghi lại hoạt động tuyên truyền, sinh hoạt chuyên đề, tìm hiểu lịch sử ATK Định Hóa, trải nghiệm địa chỉ đỏ và các phong trào giáo dục truyền thống của nhà trường. Nhấn vào ảnh để xem kích thước lớn.</p>
+    <div class="album-grid" id="photoAlbum"></div>
+  </section>
+
+ 
+
+  <p style="text-align:center;margin-top:34px"><a class="hero-btn" href="index.html">← QUAY LẠI TRANG CHỦ PHÚ ĐÌNH EDU</a></p>
+</main>
+
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh album">
+  <button class="lightbox-close" type="button" data-close-lightbox aria-label="Đóng ảnh">&times;</button>
+  <img src="" alt="">
+  <div class="lightbox-caption"></div>
+  <button type="button" data-close-lightbox style="position:absolute;inset:0;background:transparent;border:0;z-index:-1" aria-label="Đóng"></button>
+</div>
+
+<footer>
+  <strong>PHÚ ĐÌNH EDU – TRƯỜNG THCS PHÚ ĐÌNH</strong><br>
+  Học tập số – Sáng tạo – Vươn xa<br>
+  Giáo dục truyền thống cách mạng, bồi đắp niềm tự hào quê hương.
+</footer>
+<script>
+/*
+=========================================================
+CÁCH CẬP NHẬT NỘI DUNG:
+1) Video: thêm một dòng vào VIDEO_TU_LIEU.
+   Link hỗ trợ: youtube.com/watch?v=..., youtu.be/..., shorts/...
+2) Album: thêm một dòng vào ALBUM_ANH.
+   "src" có thể là đường dẫn ảnh trong GitHub, ví dụ:
+   anhnen/anh-di-tich-1.jpg
+3) Hoạt động nhà trường: thêm ảnh vào ALBUM_ANH để hiển thị bên dưới phần giới thiệu.
+   Link có thể trỏ tới PDF, bài viết hoặc website chính thống.
+=========================================================
+*/
+
+// 1. VIDEO: thay link mẫu bằng link YouTube thật của nhà trường.
+const VIDEO_TU_LIEU = [
+{ title: "Toàn văn Lời kêu gọi toàn quốc kháng chiến", 
+description: "Sau Cách mạng tháng Tám năm 1945, nước Việt Nam Dân chủ Cộng hòa ra đời, nhưng nền độc lập non trẻ đứng trước muôn vàn khó khăn, thử thách. Thực dân Pháp âm mưu quay trở lại xâm lược nước ta. Mặc dù Chính phủ Việt Nam đã kiên trì đấu tranh bằng con đường hòa bình, thiện chí và nhân nhượng có nguyên tắc, nhưng thực dân Pháp vẫn liên tiếp gây hấn, đẩy tình hình đất nước đến nguy cơ chiến tranh. Trước tình thế đó, ngày 19/12/1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi Toàn quốc kháng chiến, hiệu triệu đồng bào cả nước đứng lên bảo vệ nền độc lập, tự do của Tổ quốc.", 
+url: "https://www.youtube.com/watch?v=RzTxaGZ4bTw" },
+{ title: "Phóng sự ngày toàn quốc kháng chiến của TH ANND", 
+description: "Ngày 19/12/1946, Chủ tịch Hồ Chí Minh ra Lời kêu gọi Toàn quốc kháng chiến, hiệu triệu đồng bào cả nước đứng lên bảo vệ nền độc lập, tự do của Tổ quốc. Đây là một văn kiện lịch sử quan trọng, thể hiện chủ trương, quyết tâm và tinh thần của dân tộc Việt Nam trong cuộc đấu tranh bảo vệ nền độc lập vừa giành được sau Cách mạng tháng Tám năm 1945.", 
+url: "https://youtu.be/RyLurrERAhs" },
+{ title: "Phóng sự ATK in dấu Bác Hồ", 
+description: "Phóng sự “ATK in dấu Bác Hồ” đưa người xem trở về với vùng đất ATK Định Hóa – nơi Chủ tịch Hồ Chí Minh cùng Trung ương Đảng và Chính phủ từng sống, làm việc, lãnh đạo cuộc kháng chiến chống thực dân Pháp. Qua những địa danh lịch sử, di tích và câu chuyện về Bác, phóng sự khắc họa sâu sắc dấu ấn của Người trên quê hương cách mạng, đồng thời góp phần giáo dục truyền thống yêu nước, lòng biết ơn và niềm tự hào cho các thế hệ hôm nay.", 
+url: "https://www.youtube.com/watch?v=_2PgCxAvFC0" }
+];
+
+
+// 2. ALBUM ẢNH: đưa ảnh vào thư mục anhnen rồi khai báo đường dẫn ở đây.
+const ALBUM_ANH = [
+  // { title: "Nhà tưởng niệm Chủ tịch Hồ Chí Minh", category: "Di tích", src: "anhnen/nha-tuong-niem.jpg" },
+  // { title: "Thác Khuôn Tát – Phú Đình", category: "Danh lam", src: "anhnen/thac-khuon-tat.jpg" },
+  // { title: "Đồi chè Phú Đình", category: "Cảnh đẹp", src: "anhnen/doi-che-phu-dinh.jpg" },
+  // { title: "Hoạt động học sinh tìm hiểu lịch sử", category: "Hoạt động", src: "anhnen/hoc-sinh-tim-hieu-lich-su.jpg" }
+];
+
+// 3. Hiển thị video và album ảnh của nhà trường.
+
+function getYouTubeEmbed(url) {
+  try {
+    const u = new URL(url);
+    let id = "";
+    if (u.hostname.includes("youtu.be")) id = u.pathname.split("/").filter(Boolean)[0] || "";
+    else if (u.pathname.includes("/shorts/")) id = u.pathname.split("/shorts/")[1]?.split("/")[0] || "";
+    else id = u.searchParams.get("v") || "";
+    return /^[\w-]{11}$/.test(id) ? "https://www.youtube.com/embed/" + id : "";
+  } catch (_) { return ""; }
+}
+
+function renderVideos() {
+  const root = document.getElementById("videoGallery");
+  if (!root) return;
+  if (!VIDEO_TU_LIEU.length) {
+    root.innerHTML = '<div class="empty-state"><strong>🎬 Chưa có video được đăng.</strong><br>Giáo viên thêm link YouTube vào danh sách <strong>VIDEO_TU_LIEU</strong> ở cuối tệp tuyentruyen.html. Video sẽ tự động hiển thị tại đây.</div>';
+    return;
+  }
+  root.innerHTML = VIDEO_TU_LIEU.map((v) => {
+    const embed = getYouTubeEmbed(v.url);
+    return `<article class="video-card">
+      <div class="video-frame">${embed
+        ? `<iframe src="${embed}" title="${escapeHTML(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+        : `<div class="video-placeholder">▶<br>Link video chưa hợp lệ<br><small>Kiểm tra lại đường dẫn YouTube</small></div>`}
+      </div>
+      <div class="video-info"><h3>${escapeHTML(v.title)}</h3><p>${escapeHTML(v.description || "")}</p></div>
+    </article>`;
+  }).join("");
+}
+
+function renderAlbum() {
+  const root = document.getElementById("photoAlbum");
+  if (!root) return;
+  if (!ALBUM_ANH.length) {
+    root.innerHTML = '<div class="empty-state"><strong>🖼️ Album ảnh đang chờ cập nhật.</strong><br>Đưa ảnh vào thư mục <strong>anhnen</strong>, sau đó thêm tiêu đề và đường dẫn ảnh vào danh sách <strong>ALBUM_ANH</strong> ở cuối tệp.</div>';
+    return;
+  }
+  root.innerHTML = ALBUM_ANH.map((p, i) => `<button class="photo-card" type="button" data-photo-index="${i}">
+    <img src="${escapeHTML(p.src)}" alt="${escapeHTML(p.title)}" loading="lazy">
+    <div class="photo-caption">${escapeHTML(p.title)}<small>${escapeHTML(p.category || "Tư liệu ảnh")}</small></div>
+  </button>`).join("");
+  root.querySelectorAll(".photo-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const p = ALBUM_ANH[Number(card.dataset.photoIndex)];
+      const box = document.getElementById("photoLightbox");
+      box.querySelector("img").src = p.src;
+      box.querySelector("img").alt = p.title;
+      box.querySelector(".lightbox-caption").textContent = p.title;
+      box.classList.add("open");
+    });
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+
+renderVideos();
+renderAlbum();
+
+
+// Đóng album ảnh phóng to.
+document.querySelectorAll("[data-close-lightbox]").forEach(el => {
+  el.addEventListener("click", () => document.getElementById("photoLightbox").classList.remove("open"));
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("photoLightbox")?.classList.remove("open");
+});
+
+// Trắc nghiệm hiện có.
+document.querySelectorAll(".quiz button").forEach(button => {
+  button.addEventListener("click", () => {
+    const feedback = document.getElementById("quizFeedback");
+    const correct = button.dataset.correct === "true";
+    feedback.textContent = correct
+      ? "Chính xác! Em đã nắm được dấu mốc lịch sử."
+      : "Chưa chính xác. Em hãy đọc lại nội dung chuyên đề và thử lại nhé.";
+    feedback.style.color = correct ? "#167342" : "#a40000";
+  });
+});
+</script>
+</body>
+</html>
