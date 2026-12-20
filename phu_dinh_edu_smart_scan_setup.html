@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR QUÉT THÔNG MINH</title>
+<title>PHÚ ĐÌNH EDU – SMART SCAN V1.2</title>
 <style>
 :root{--navy:#173653;--blue:#2563eb;--green:#15803d;--bg:#f3f6fb;--ink:#172334;--muted:#64748b;--line:#dce4ee;--white:#fff;--orange:#b45309;--red:#be123c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}header{background:linear-gradient(120deg,#142f4d,#245b83);color:#fff;padding:20px max(18px,calc((100% - 1180px)/2))}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:22px}header h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#d9e8f5;font-size:13px}.wrap{max-width:1180px;margin:22px auto;padding:0 16px 40px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px}.step{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:600}.step b{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#e9eef5}.step.active{border-color:#93baf8;background:#f7faff;color:var(--blue)}.step.active b{background:var(--blue);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.panel,#session{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #17365308}.panel h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;font-weight:650;margin-bottom:5px;font-size:14px}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #dbeafe;border-color:#60a5fa}.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;font:inherit}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f8;color:#26384d}.danger{background:#fff1f2;color:var(--red)}.success{background:#eaf8ef;color:#166534}.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.qitem{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0}.qtop{display:flex;justify-content:space-between;gap:9px}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}.opt{background:#f7f9fc;border-radius:7px;padding:7px;font-size:13px}.opt.correct{background:#ecfdf3;color:#166534;border:1px solid #bbf7d0}.radio-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.radio-card{border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer}.radio-card:has(input:checked){border-color:#60a5fa;background:#f5f9ff}.radio-card input{width:auto}.summary{position:sticky;top:12px}.stat{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.stat strong{font-size:14px}.note{background:#fff8e8;border:1px solid #f5dfae;color:#854d0e;border-radius:9px;padding:10px;font-size:12px;margin-top:12px}.hidden{display:none!important}.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#eaf2ff;color:#1d4ed8}.session-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.session-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.session-stat{background:#f5f8fc;padding:12px;border-radius:9px}.session-stat span{display:block;color:var(--muted);font-size:12px}.session-stat strong{font-size:22px}.camera-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:13px}.camera-box{background:#101827;border-radius:12px;min-height:260px;color:#fff;display:grid;place-items:center;text-align:center;padding:12px;overflow:hidden}.camera-box video{width:100%;max-height:480px;object-fit:contain;border-radius:8px}.scan-side{border:1px solid var(--line);border-radius:11px;padding:12px}.scan-side h3{margin:0 0 8px;font-size:15px}.device-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:13px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e8edf3;text-align:left;white-space:nowrap}th{background:#f5f8fc}.answer-pill{display:inline-block;padding:2px 7px;border-radius:6px;background:#eaf2ff;color:#1d4ed8;font-weight:700}
@@ -17,28 +17,34 @@
 .answer-card.correct-answer{border-color:#16a34a;background:#f0fdf4}
 .answer-card.correct-answer .answer-letter{background:#dcfce7;color:#166534}
 .distribution-summary{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:13px}
-.distribution-summary strong{color:var(--ink)}
+ .distribution-summary strong{color:var(--ink)}
+.score-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.score-stat{background:#f5f8fc;border:1px solid var(--line);border-radius:9px;padding:10px}
+.score-stat span{display:block;font-size:12px;color:var(--muted)}
+.score-stat strong{font-size:20px}
+.score-table tr.top-score td{background:#f0fdf4}
+.score-value{font-weight:800;color:#166534}
+@media(max-width:600px){.score-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.answer-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.live-workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:13px;align-items:start;margin-bottom:13px}
+.live-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-items:start;margin-bottom:13px}
 .live-main{min-width:0}
-.roster-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;position:sticky;top:12px}
+.roster-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;position:static}
 .roster-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
-.roster-heading h3{font-size:15px;margin:0}
-.roster-count{font-size:12px;color:var(--muted);white-space:nowrap}
-.roster-progress{height:7px;background:#edf1f5;border-radius:20px;overflow:hidden;margin:10px 0}
+.roster-heading h3{font-size:14px;margin:0}
+.roster-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.roster-progress{height:6px;background:#edf1f5;border-radius:20px;overflow:hidden;margin:7px 0}
 .roster-progress-fill{height:100%;width:0;background:#16a34a;transition:width .2s}
-.roster-list{max-height:570px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:3px}
-.roster-student{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid #e5eaf0;background:#f8fafc;border-radius:9px;min-height:47px}
+.roster-list{max-height:none;height:auto;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding-right:0}
+.roster-student{display:flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid #e5eaf0;background:#f8fafc;border-radius:8px;min-height:36px;min-width:0}
 .roster-student.is-scanned{background:#eaf8ef;border-color:#9bd5ae}
-.roster-avatar{width:29px;height:29px;flex:0 0 29px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;color:#475569;font-weight:800;font-size:12px}
+.roster-avatar{width:23px;height:23px;flex:0 0 23px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;color:#475569;font-weight:800;font-size:10px}
 .roster-student.is-scanned .roster-avatar{background:#16a34a;color:white}
 .roster-info{min-width:0;flex:1}
-.roster-name{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.roster-id{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.roster-status{font-size:10px;font-weight:700;color:#64748b;white-space:nowrap}
+.roster-name{font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roster-id{font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roster-status{font-size:9px;font-weight:700;color:#64748b;white-space:nowrap}
 .roster-student.is-scanned .roster-status{color:#15803d}
-@media(max-width:850px){.live-workspace{grid-template-columns:minmax(0,1fr)}.roster-panel{position:static}.roster-list{max-height:300px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.roster-list{grid-template-columns:1fr}.live-workspace{gap:9px}}
+@media(max-width:520px){.roster-list{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-student{gap:5px;padding:5px}.roster-status{font-size:8px}.live-workspace{gap:9px}}
 
 .qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.qr-card{background:white;border:2px solid #26384d;border-radius:10px;padding:10px;text-align:center;break-inside:avoid}.qr-card canvas{width:120px!important;height:120px!important}.qr-id{font-weight:800;font-size:17px}.qr-hint{font-size:10px;color:#475569}.camera-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.muted{color:var(--muted)}footer{text-align:center;color:#8290a2;font-size:12px;padding:18px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.summary{position:static}.camera-layout{grid-template-columns:1fr}.session-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.row,.radio-cards{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.step{font-size:12px;padding:8px}.panel,#session{padding:14px}.session-grid{grid-template-columns:repeat(2,1fr)}}
@@ -48,7 +54,7 @@
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 </head>
 <body>
-<header><div class="brand"><div class="logo">✦</div><div><h1>QUÉT MÃ NHANH-KIỂM TRA THỰC</h1><p>Quét thẻ QR bốn hướng · Đồng bộ nhiều thiết bị · Chấm điểm tự động</p></div></div></header>
+<header><div class="brand"><div class="logo">✦</div><div><h1>PHÚ ĐÌNH EDU · SMART SCAN V1.2</h1><p>Quét thẻ QR bốn hướng · Đồng bộ nhiều thiết bị · Chấm điểm tự động</p></div></div></header>
 <div class="wrap">
 <div class="steps no-print"><div class="step active" id="step1"><b>1</b> Câu hỏi</div><div class="step" id="step2"><b>2</b> Lớp học</div><div class="step" id="step3"><b>3</b> Thẻ & camera</div><div class="step" id="step4"><b>4</b> Bắt đầu</div></div>
 <div id="setup" class="layout no-print"><main>
@@ -122,8 +128,14 @@
 </div>
 <div class="camera-layout"><div><div class="camera-box" id="cameraBox"><div><div style="font-size:36px">▣</div><h3>Camera quét thẻ</h3><p>Chọn camera, bật camera và đưa thẻ QR vào khung hình.</p></div></div><div class="camera-tools"><select id="cameraSelect" style="max-width:240px"><option value="">Camera mặc định</option></select><input id="deviceName" style="max-width:170px" placeholder="Tên thiết bị" value="Camera giáo viên"><input id="zoneName" style="max-width:150px" placeholder="Khu vực" value="Khu vực 1"><button class="btn primary" id="startCamera">Bật camera</button><button class="btn danger" id="stopCamera">Tắt camera</button></div><div class="stat"><span>Trạng thái camera</span><strong id="cameraStatus">Chưa bật</strong></div><div class="stat"><span>Lượt quét trên thiết bị này</span><strong id="localScans">0</strong></div></div>
 <aside class="scan-side"><h3>Thiết bị tham gia</h3><div id="deviceList"><p class="muted">Chưa có thiết bị.</p></div><h3 style="margin-top:16px">Ghép nối điện thoại</h3><p class="muted" style="font-size:12px">Mở đường dẫn dưới đây trên điện thoại hoặc quét mã QR. Mỗi điện thoại chọn tên và khu vực riêng.</p><div id="joinQr" style="display:grid;place-items:center;padding:8px"></div><textarea id="joinUrl" rows="3" readonly></textarea><button class="btn secondary small" id="copyJoin">Sao chép đường dẫn ghép nối</button></aside></div>
-<section class="panel"><div class="session-head"><h3>Kết quả quét trực tiếp</h3><div class="actions"><button class="btn secondary small" id="exportCsv">Xuất CSV</button><button class="btn secondary small" id="clearResults">Xóa kết quả phiên</button></div></div><div class="table-wrap"><table><thead><tr><th>Mã HS</th><th>Họ tên</th><th>Câu</th><th>Chọn</th><th>Đúng?</th><th>Thiết bị</th><th>Thời gian</th></tr></thead><tbody id="resultRows"><tr><td colspan="7" class="muted">Chưa có lượt quét.</td></tr></tbody></table></div></section>
-<div class="note">Theo mẫu thẻ đang dùng: để thẻ đúng chiều khi in thì chọn A; xoay thẻ theo chiều kim đồng hồ 90° chọn D, 180° chọn C, 270° chọn B. Camera đọc mã học sinh từ QR và đọc góc xoay để suy ra đáp án. Cần in QR đúng chiều trong khung thẻ và thử nghiệm với camera thực tế; góc nghiêng mạnh, thiếu sáng hoặc che mã có thể làm giảm độ chính xác.</div></section>
+<section class="panel">
+<div class="session-head"><div><h3 style="margin:0">BẢNG ĐIỂM TỪNG HỌC SINH</h3><p class="sub" style="margin:3px 0 0">Điểm được tính tự động từ đáp án đã quét và đáp án đúng của từng câu.</p></div><button class="btn secondary small" id="exportScores">Xuất bảng điểm CSV</button></div>
+<div class="score-summary"><div class="score-stat"><span>Sĩ số</span><strong id="scoreTotalStudents">0</strong></div><div class="score-stat"><span>Đã tham gia</span><strong id="scoreParticipated">0</strong></div><div class="score-stat"><span>Điểm trung bình</span><strong id="scoreAverage">0,0</strong></div><div class="score-stat"><span>Số câu hỏi</span><strong id="scoreQuestionTotal">0</strong></div></div>
+<div class="table-wrap"><table class="score-table"><thead><tr><th>STT</th><th>Mã HS</th><th>Họ và tên</th><th>Đã trả lời</th><th>Đúng</th><th>Sai</th><th>Chưa trả lời</th><th>Điểm / 10</th><th>Tỉ lệ đúng</th></tr></thead><tbody id="scoreRows"><tr><td colspan="9" class="muted">Chưa có kết quả.</td></tr></tbody></table></div>
+<p class="muted" style="font-size:12px;margin:10px 0 0">Cách tính: Điểm = số câu đúng ÷ tổng số câu hỏi × 10. Câu chưa trả lời được tính 0 điểm.</p>
+</section>
+<section class="panel"><div class="session-head"><h3>Kết quả quét chi tiết</h3><div class="actions"><button class="btn secondary small" id="exportCsv">Xuất lượt quét CSV</button><button class="btn secondary small" id="clearResults">Xóa kết quả trên màn hình</button></div></div><div class="table-wrap"><table><thead><tr><th>Mã HS</th><th>Họ tên</th><th>Câu</th><th>Chọn</th><th>Đúng?</th><th>Thiết bị</th><th>Thời gian</th></tr></thead><tbody id="resultRows"><tr><td colspan="7" class="muted">Chưa có lượt quét.</td></tr></tbody></table></div></section>
+<div class="note">Theo mẫu thẻ đang dùng: để thẻ đúng chiều khi in thì chọn A; xoay thẻ theo chiều kim đồng hồ 90° chọn B, 180° chọn C, 270° chọn D. Camera đọc mã học sinh từ QR và đọc góc xoay để suy ra đáp án. Cần in QR đúng chiều trong khung thẻ và thử nghiệm với camera thực tế; góc nghiêng mạnh, thiếu sáng hoặc che mã có thể làm giảm độ chính xác.</div></section>
 <section id="scannerView" class="panel hidden no-print"><span class="badge">THIẾT BỊ QUÉT PHỤ</span><h2>Tham gia phiên SMART SCAN</h2><p id="scannerMeta" class="sub"></p><div class="field"><label>Tên thiết bị</label><input id="joinDeviceName" value="Điện thoại quét"></div><div class="field"><label>Khu vực</label><input id="joinZone" value="Khu vực 2"></div><div class="field"><label>Chọn camera</label><select id="joinCameraSelect"><option value="">Camera sau / mặc định</option></select></div><button class="btn primary" id="joinStartCamera">Tham gia và bật camera</button><button class="btn danger" id="joinStopCamera">Tắt camera</button><div class="camera-box" id="joinCameraBox" style="margin-top:12px"><p>Camera điện thoại sẽ hiển thị tại đây.</p></div><p id="joinStatus" class="muted"></p></section>
 <section id="printArea" class="hidden"><h2 class="print-title">PHÚ ĐÌNH EDU – THẺ TRẢ LỜI SMART SCAN</h2><div id="cardGrid" class="qr-grid"></div></section>
 </div><footer>PHÚ ĐÌNH EDU · SMART SCAN V1.2 · Cần HTTPS và quyền camera để quét trên điện thoại.</footer>
@@ -132,6 +144,7 @@ const $=id=>document.getElementById(id), questions=[], students=[], results=new 
 const STUDENT_API_URL='https://script.google.com/macros/s/AKfycbzXRtrvbS2YpKDAZLwoV0cR1mFWHxlXljvNJzryHhFmnfOXZ3LzR0ai1cyltOF7l62hVQ/exec';let session=null,currentQ=0,stream=null,scanTimer=null,scanCount=0,lastSeen=new Map(),channel=null,pollTimer=null,correctRevealed=false,deviceId='DEV-'+Math.random().toString(36).slice(2,9).toUpperCase(),isController=false,sessionEvents=[];
 const params=new URLSearchParams(location.search),joinSession=params.get('join');
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function normalizeStudentId(v){return String(v??'').trim().replace(/\\s+/g,'').toUpperCase();}
 function cardCode(i){return $('cardPrefix').value.trim().toUpperCase()+String(i).padStart(Number($('cardFormat').value), '0');}
 function parseStudents(){if(loadedRoster.length && loadedRosterClass===$('classSelect').value)return loadedRoster.map(h=>({...h}));const lines=$('studentList').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length&&!$('studentList').readOnly)return lines.map(line=>{const p=line.split(',');return {id:p[0].trim(),name:(p.slice(1).join(',').trim()||'Chưa cập nhật tên')};});return []; }
 async function loadClassStudents(){const cls=$('classSelect').value;const status=$('rosterLoadStatus');if(cls==='CUSTOM'||cls==='CLB-HSG'){loadedRoster=[];loadedRosterClass='';$('studentList').readOnly=false;$('studentList').value='';status.textContent='Nhóm tùy chọn: nhập mỗi dòng theo mẫu Mã học sinh,Họ tên.';updateSummary();return;}status.textContent='⏳ Đang tải danh sách học sinh lớp '+cls+' từ PHÚ ĐÌNH EDU...';$('studentList').value='';loadedRoster=[];loadedRosterClass='';$('studentList').readOnly=true;try{const url=STUDENT_API_URL+'?action=layHocSinhTheoLop&lop='+encodeURIComponent(cls);const response=await fetch(url,{method:'GET',cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!data.success)throw new Error(data.message||'API không trả về dữ liệu thành công.');const rows=Array.isArray(data.hocSinh)?data.hocSinh:[];loadedRoster=rows.map(h=>({id:String(h.maHS||'').trim(),name:String(h.hoTen||'').trim()})).filter(h=>h.id&&h.name);if(!loadedRoster.length)throw new Error('Lớp chưa có học sinh có đủ mã MaHS và họ tên.');loadedRosterClass=cls;$('studentCount').value=loadedRoster.length;$('studentList').value=loadedRoster.map(h=>h.id+','+h.name).join('\n');status.textContent='✓ Đã tải '+loadedRoster.length+' học sinh lớp '+cls+'. Mã thẻ sẽ gắn với đúng MaHS và họ tên trong danh sách.';updateSummary();}catch(err){status.textContent='⚠ Không tải được danh sách lớp '+cls+': '+err.message+'. Hãy thử Tải lại danh sách hoặc kiểm tra quyền truy cập API.';console.error('SMART SCAN load roster:',err);$('studentCount').value=0;updateSummary();}}
@@ -142,7 +155,7 @@ function updateSummary(){$('sumClass').textContent=$('classSelect').value;$('sum
 ['classSelect','studentCount','scanMode','deviceCount','cardPrefix','cardStart','cardFormat'].forEach(id=>$(id).addEventListener('change',updateSummary));$('scanMode').onchange=()=>{$('deviceField').classList.toggle('hidden',$('scanMode').value!=='multi');updateSummary();};$('classSelect').onchange=()=>{loadClassStudents();};$('reloadStudents').onclick=loadClassStudents;
 function validate(){const errors=[];if(!questions.length)errors.push('Chưa có câu hỏi');if(!parseStudents().length)errors.push('Chưa tải được danh sách học sinh thật của lớp. Hãy tải lại hoặc chọn Nhóm tùy chọn để nhập thủ công.');if(parseStudents().length>200)errors.push('Sĩ số vượt quá 200 học sinh');if(!$('cardPrefix').value.trim())errors.push('Chưa nhập tiền tố thẻ');const list=parseStudents();if(new Set(list.map(s=>s.id)).size!==list.length)errors.push('Danh sách có mã học sinh trùng');return errors;}
 $('checkReady').onclick=()=>{const e=validate();$('preflight').innerHTML=e.length?`<span style="color:#b45309">${e.map(esc).join('; ')}</span><strong>Chưa đạt</strong>`:'<span style="color:#15803d">Cấu hình hợp lệ</span><strong>Đạt</strong>';};
-$('makeCards').onclick=()=>{const list=parseStudents();if(!list.length)return alert('Chưa có danh sách học sinh thật. Hãy tải danh sách lớp trước khi in thẻ.');if(new Set(list.map(s=>s.id)).size!==list.length)return alert('Danh sách có mã học sinh bị trùng.');$('cardGrid').innerHTML='';$('printArea').classList.remove('hidden');list.forEach(s=>{const el=document.createElement('div');el.className='qr-card';el.innerHTML=`<div class="qr-id">${esc(s.id)}</div><div class="qr-name">${esc(s.name)}</div><div class="qr-code" style="display:grid;place-items:center;margin:6px"></div><div class="qr-hint">Xoay cạnh trên của mã QR để chọn A · B · C · D</div><div style="font-weight:800;letter-spacing:8px;margin-top:5px">A ↑ B → C ↓ D ←</div>`;$('cardGrid').appendChild(el);new QRCode(el.querySelector('.qr-code'),{text:s.id,width:120,height:120,correctLevel:QRCode.CorrectLevel.M});});window.print();};
+$('makeCards').onclick=()=>{const list=parseStudents();if(!list.length)return alert('Chưa có danh sách học sinh thật. Hãy tải danh sách lớp trước khi in thẻ.');if(new Set(list.map(s=>s.id)).size!==list.length)return alert('Danh sách có mã học sinh bị trùng.');$('cardGrid').innerHTML='';$('printArea').classList.remove('hidden');list.forEach(s=>{const el=document.createElement('div');el.className='qr-card';el.innerHTML=`<div class="qr-id">${esc(s.id)}</div><div class="qr-name">${esc(s.name)}</div><div class="qr-code" style="display:grid;place-items:center;margin:6px"></div><div class="qr-hint">Cạnh trên QR hướng lên=A · phải=B · xuống=C · trái=D</div><div style="font-weight:800;letter-spacing:8px;margin-top:5px">A ↑ B → C ↓ D ←</div>`;$('cardGrid').appendChild(el);new QRCode(el.querySelector('.qr-code'),{text:s.id,width:120,height:120,correctLevel:QRCode.CorrectLevel.M});});window.print();};
 $('saveConfig').onclick=()=>{localStorage.setItem('pdss_config',JSON.stringify({backendUrl:$('backendUrl').value,apiKey:$('apiKey').value,cardPrefix:$('cardPrefix').value,cardStart:$('cardStart').value,cardFormat:$('cardFormat').value}));localStorage.setItem('pdss_apikey',$('apiKey').value);alert('Đã lưu cấu hình trên trình duyệt này.');};
 function backend(){return $('backendUrl').value.trim()||localStorage.getItem('pdss_backend')||'';}
 function apiKey(){return $('apiKey').value.trim()||localStorage.getItem('pdss_apikey')||'';}
@@ -155,48 +168,106 @@ function renderCurrent(){const q=questions[currentQ];if(!q)return;correctReveale
 $('prevQuestion').onclick=()=>{currentQ=Math.max(0,currentQ-1);renderCurrent();broadcast({type:'question',currentQ});postBackend({action:'question',sessionId:session.id,currentQ});};$('nextQuestion').onclick=()=>{currentQ=Math.min(questions.length-1,currentQ+1);renderCurrent();broadcast({type:'question',currentQ});postBackend({action:'question',sessionId:session.id,currentQ});};
 function renderRoster(){const answered=new Map([...results.values()].filter(r=>r.questionIndex===currentQ).map(r=>[r.studentId,r]));const done=answered.size,total=students.length;$('rosterCount').textContent=done+'/'+total+' đã quét';$('rosterProgress').style.width=(total?done*100/total:0)+'%';$('studentRoster').innerHTML=students.length?students.map((stu,i)=>{const r=answered.get(stu.id);const initials=(stu.name||stu.id||'?').trim().split(/\\s+/).slice(-2).map(x=>x[0]||'').join('').toUpperCase();return `<div class="roster-student ${r?'is-scanned':''}"><div class="roster-avatar">${r?'✓':esc(initials||i+1)}</div><div class="roster-info"><div class="roster-name">${esc(stu.name||'Chưa có tên')}</div><div class="roster-id">${esc(stu.id)}</div></div><span class="roster-status">${r?'Đã quét · '+esc(r.answer):'Chưa quét'}</span></div>`;}).join(''):'<p class="muted">Lớp chưa có danh sách học sinh.</p>';}
 function updateDistribution(){const q=questions[currentQ];if(!q)return;renderRoster();const current=[...results.values()].filter(r=>r.questionIndex===currentQ);const total=current.length;const counts={A:0,B:0,C:0,D:0};current.forEach(r=>{if(counts[r.answer]!==undefined)counts[r.answer]++;});['A','B','C','D'].forEach(k=>{const pct=total?Math.round(counts[k]*100/total):0;$('count'+k).textContent=counts[k]+' người';$('percent'+k).textContent=pct+'%';$('bar'+k).style.width=pct+'%';const card=$('bar'+k).closest('.answer-card');card.classList.toggle('correct-answer',correctRevealed&&q.correct===k);});$('distAnswered').textContent=total;$('distTotal').textContent=students.length;$('distMissing').textContent=Math.max(0,students.length-total);$('liveAnswered').textContent=total;$('toggleCorrect').textContent=correctRevealed?'Ẩn đáp án đúng':'Công bố đáp án đúng';}
-function updateResults(){const arr=[...results.values()].sort((a,b)=>a.time-b.time);updateDistribution();$('resultRows').innerHTML=arr.length?arr.map(r=>`<tr><td>${esc(r.studentId)}</td><td>${esc(r.studentName||'')}</td><td>${r.questionIndex+1}</td><td><span class="answer-pill">${r.answer}</span></td><td>${r.correct?'Đúng':'Sai'}</td><td>${esc(r.deviceName||'')}</td><td>${new Date(r.time).toLocaleTimeString('vi-VN')}</td></tr>`).join(''):'<tr><td colspan="7" class="muted">Chưa có lượt quét.</td></tr>';}
+function buildStudentScores(){
+ const totalQ=questions.length;
+ const rows=students.map(stu=>{
+   const sid=normalizeStudentId(stu.id);
+   const mine=[...results.values()].filter(r=>normalizeStudentId(r.studentId)===sid);
+   const correct=mine.filter(r=>r.correct===true).length;
+   const wrong=mine.filter(r=>r.correct===false).length;
+   const answered=mine.length;
+   const unanswered=Math.max(0,totalQ-answered);
+   const score=totalQ?correct/totalQ*10:0;
+   return {id:stu.id,name:stu.name,answered,correct,wrong,unanswered,score,rate:totalQ?correct/totalQ*100:0};
+ }).sort((a,b)=>b.score-a.score||b.correct-a.correct||a.name.localeCompare(b.name,'vi'));
+ return rows;
+}
+function renderScoreboard(){
+ const rows=buildStudentScores();
+ const totalQ=questions.length;
+ const participated=rows.filter(r=>r.answered>0).length;
+ const avg=rows.length?rows.reduce((sum,r)=>sum+r.score,0)/rows.length:0;
+ $('scoreTotalStudents').textContent=students.length;
+ $('scoreParticipated').textContent=participated;
+ $('scoreAverage').textContent=avg.toFixed(1).replace('.',',');
+ $('scoreQuestionTotal').textContent=totalQ;
+ $('scoreRows').innerHTML=rows.length?rows.map((r,i)=>`<tr class="${i===0&&r.answered?'top-score':''}"><td>${i+1}</td><td>${esc(r.id)}</td><td>${esc(r.name||'')}</td><td>${r.answered}/${totalQ}</td><td>${r.correct}</td><td>${r.wrong}</td><td>${r.unanswered}</td><td class="score-value">${r.score.toFixed(2).replace('.',',')}</td><td>${r.rate.toFixed(1).replace('.',',')}%</td></tr>`).join(''):'<tr><td colspan="9" class="muted">Chưa có danh sách học sinh.</td></tr>';
+}
+function updateResults(){const arr=[...results.values()].sort((a,b)=>a.time-b.time);updateDistribution();renderScoreboard();$('resultRows').innerHTML=arr.length?arr.map(r=>`<tr><td>${esc(r.studentId)}</td><td>${esc(r.studentName||'')}</td><td>${r.questionIndex+1}</td><td><span class="answer-pill">${r.answer}</span></td><td>${r.correct?'Đúng':'Sai'}</td><td>${esc(r.deviceName||'')}</td><td>${new Date(r.time).toLocaleTimeString('vi-VN')}</td></tr>`).join(''):'<tr><td colspan="7" class="muted">Chưa có lượt quét.</td></tr>'; }
 $('toggleCorrect').onclick=()=>{correctRevealed=!correctRevealed;updateDistribution();};
-function acceptEvent(ev){if(!session||ev.sessionId!==session.id)return;const key=ev.studentId+'_'+ev.questionIndex;if(results.has(key))return;const stu=students.find(s=>s.id===ev.studentId);if(!stu)return;const q=questions[ev.questionIndex];if(!q)return;const rec={...ev,studentName:stu.name,correct:ev.answer===q.correct};results.set(key,rec);sessionEvents.push(rec);updateResults();$('localScans').textContent=scanCount;postBackend({action:'event',event:rec});broadcast({type:'event',event:rec});}
+function acceptEvent(ev){
+ if(!session||ev.sessionId!==session.id)return;
+ const sid=normalizeStudentId(ev.studentId);
+ const key=sid+'_'+ev.questionIndex;
+ if(results.has(key))return;
+ const stu=students.find(s=>normalizeStudentId(s.id)===sid);
+ if(!stu){console.warn('SMART SCAN: mã QR không thuộc lớp đang mở',ev.studentId);$('cameraStatus').textContent='Mã '+ev.studentId+' chưa có trong danh sách lớp.';return;}
+ const q=questions[ev.questionIndex];if(!q)return;
+ const rec={...ev,studentId:stu.id,studentName:stu.name,correct:ev.answer===q.correct};
+ results.set(key,rec);sessionEvents.push(rec);updateResults();
+ $('localScans').textContent=results.size;
+ postBackend({action:'event',event:rec});broadcast({type:'event',event:rec});
+}
 function orientationFromLocation(loc){
   // QR được in thẳng trên thẻ: cạnh trên của QR hướng sang phải (0 độ).
   // Theo mẫu thẻ: A ở phía trên, B bên phải, C phía dưới, D bên trái.
-  // Khi xoay thẻ, cạnh trên của QR lần lượt chỉ: phải=A, xuống=D, trái=C, lên=B.
+  // Khi xoay thẻ theo chiều kim đồng hồ: cạnh trên QR lần lượt chỉ lên=A, phải=B, xuống=C, trái=D.
   const dx=loc.topRightCorner.x-loc.topLeftCorner.x;
   const dy=loc.topRightCorner.y-loc.topLeftCorner.y;
   let deg=Math.atan2(dy,dx)*180/Math.PI;
   if(deg<0)deg+=360;
-  const dirs=[{a:0,k:'A'},{a:90,k:'D'},{a:180,k:'C'},{a:270,k:'B'}];
+  const dirs=[{a:0,k:'A'},{a:90,k:'B'},{a:180,k:'C'},{a:270,k:'D'}];
   dirs.sort((x,y)=>Math.abs(((deg-x.a+540)%360)-180)-Math.abs(((deg-y.a+540)%360)-180));
   const delta=Math.abs(((deg-dirs[0].a+540)%360)-180);
   return delta<48?dirs[0].k:null;
 }
 async function loadCameras(selectId){try{const list=await navigator.mediaDevices.enumerateDevices();const cams=list.filter(x=>x.kind==='videoinput');$(selectId).innerHTML='<option value="">Camera sau / mặc định</option>'+cams.map((c,i)=>`<option value="${esc(c.deviceId)}">${esc(c.label||'Camera '+(i+1))}</option>`).join('');}catch(e){}}
-async function startScan(videoId,boxId,statusId,deviceName,zoneName){if(!navigator.mediaDevices?.getUserMedia){$(statusId).textContent='Trình duyệt không hỗ trợ camera hoặc trang chưa chạy HTTPS.';return;}try{await stopScan();const constraints={audio:false,video:$(videoId).value?{deviceId:{exact:$(videoId).value}}:{facingMode:{ideal:'environment'}}};stream=await navigator.mediaDevices.getUserMedia(constraints);const video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.muted=true;video.srcObject=stream;$(boxId).innerHTML='';$(boxId).appendChild(video);await video.play();$(statusId).textContent='Camera đang hoạt động';await loadCameras(videoId);if(session){addDevice({deviceId,name:deviceName,zone:zoneName});postBackend({action:'device',sessionId:session.id,deviceId,name:deviceName,zone:zoneName});broadcast({type:'device',device:{deviceId,name:deviceName,zone:zoneName}});}const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});let busy=false;scanTimer=setInterval(()=>{if(busy||video.readyState!==video.HAVE_ENOUGH_DATA)return;busy=true;canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0,canvas.width,canvas.height);const img=ctx.getImageData(0,0,canvas.width,canvas.height);const code=window.jsQR?.(img.data,img.width,img.height,{inversionAttempts:'attemptBoth'});if(code){
+async function startScan(videoId,boxId,statusId,deviceName,zoneName){
+if(typeof window.jsQR!=='function'){
+  $(statusId).textContent='Chưa tải được bộ đọc mã QR (jsQR). Hãy kiểm tra kết nối Internet rồi tải lại trang.';
+  return;
+}
+if(!navigator.mediaDevices?.getUserMedia){$(statusId).textContent='Trình duyệt không hỗ trợ camera hoặc trang chưa chạy HTTPS.';return;}try{await stopScan();const constraints={audio:false,video:$(videoId).value?{deviceId:{exact:$(videoId).value}}:{facingMode:{ideal:'environment'}}};stream=await navigator.mediaDevices.getUserMedia(constraints);const video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.muted=true;video.srcObject=stream;$(boxId).innerHTML='';$(boxId).appendChild(video);await video.play();$(statusId).textContent='Camera đang hoạt động';await loadCameras(videoId);if(session){addDevice({deviceId,name:deviceName,zone:zoneName});postBackend({action:'device',sessionId:session.id,deviceId,name:deviceName,zone:zoneName});broadcast({type:'device',device:{deviceId,name:deviceName,zone:zoneName}});}const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+let busy=false,frames=0,lastNoCode=0;
+scanTimer=setInterval(()=>{if(busy||video.readyState!==video.HAVE_ENOUGH_DATA)return;busy=true;canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0,canvas.width,canvas.height);const img=ctx.getImageData(0,0,canvas.width,canvas.height);const code=window.jsQR(img.data,img.width,img.height,{inversionAttempts:'attemptBoth'});
+frames++;
+if(!code){
+  const now0=Date.now();
+  if(now0-lastNoCode>2500){$(statusId).textContent='Camera đang quét… Chưa thấy mã QR. Hãy đưa trọn mã vào giữa khung hình, đủ sáng và giữ yên.';lastNoCode=now0;}
+}
+if(code){
   const ans=orientationFromLocation(code.location);
   const sid=String(code.data||'').trim();
   const now=Date.now();
+  if(!sid){$(statusId).textContent='Đã phát hiện hình QR nhưng không đọc được nội dung.';busy=false;return;}
   if(!/^[A-Za-z0-9_-]{2,40}$/.test(sid)){
     $(statusId).textContent='Đã đọc QR nhưng nội dung không phải mã học sinh: '+sid.slice(0,30);
   }else if(!ans){
     $(statusId).textContent='Đã nhận mã '+sid+' nhưng thẻ đang nghiêng giữa hai hướng. Hãy xoay thẻ rõ về A, B, C hoặc D.';
-  }else if(now-(lastSeen.get(sid)||0)>1800){
-    lastSeen.set(sid,now);scanCount++;$('localScans').textContent=scanCount;
+  }else if(now-(lastSeen.get(normalizeStudentId(sid))||0)>900){
+    lastSeen.set(normalizeStudentId(sid),now);scanCount++;$('localScans').textContent=scanCount;
     const ev={eventId:'EV-'+Math.random().toString(36).slice(2)+now,sessionId:session?.id||joinSession,studentId:sid,questionIndex:currentQ,answer:ans,deviceId,deviceName,zone:zoneName,time:now};
-    if(isController)acceptEvent(ev);else postBackend({action:'event',event:ev});
+    if(isController){
+      const matched=students.some(st=>normalizeStudentId(st.id)===normalizeStudentId(sid));
+      if(!matched){$(statusId).textContent='Đọc được mã '+sid+' nhưng mã này không có trong danh sách lớp đang chọn.';busy=false;return;}
+      acceptEvent(ev);
+    }else postBackend({action:'event',event:ev});
     $(statusId).textContent='Đã quét '+sid+' · Đáp án '+ans;
+  }else{
+    $(statusId).textContent='Đã đọc '+sid+' · '+ans+' (đã ghi nhận, bỏ qua lần quét lặp).';
   }
 }busy=false;},220);
-}catch(e){$(statusId).textContent='Không mở được camera: '+e.message+'. Hãy cấp quyền camera và dùng HTTPS.';}}
+}catch(e){$(statusId).textContent='Lỗi camera/nhận diện: '+e.message+'. Hãy cấp quyền camera và dùng HTTPS.';}}
 async function stopScan(){if(scanTimer){clearInterval(scanTimer);scanTimer=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
 $('startCamera').onclick=()=>startScan('cameraSelect','cameraBox','cameraStatus',$('deviceName').value||'Camera giáo viên',$('zoneName').value||'Khu vực 1');$('stopCamera').onclick=stopScan;
 function makeJoinUrl(){const u=new URL(location.href);u.search='?join='+encodeURIComponent(session.id)+'&api='+encodeURIComponent(backend())+'&key='+encodeURIComponent(apiKey());return u.href;}
 $('copyJoin').onclick=async()=>{try{await navigator.clipboard.writeText($('joinUrl').value);alert('Đã sao chép đường dẫn.');}catch(e){$('joinUrl').select();document.execCommand('copy');alert('Đã sao chép đường dẫn.');}};
 $('startSession').onclick=async()=>{const errors=validate();if(errors.length)return alert('Chưa thể bắt đầu:\n'+errors.join('\n'));students.splice(0,students.length,...parseStudents());session={id:'SS-'+Date.now().toString(36).toUpperCase(),name:$('sessionName').value||'SMART SCAN',className:$('classSelect').value,startedAt:Date.now()};isController=true;currentQ=0;correctRevealed=false;results.clear();sessionEvents=[];devices.clear();channel=new BroadcastChannel('PD_SMART_SCAN_'+session.id);channel.onmessage=e=>{const m=e.data;if(m.type==='event')acceptEvent(m.event);if(m.type==='device')addDevice(m.device);if(m.type==='question'){currentQ=m.currentQ;renderCurrent();}};
-$('setup').classList.add('hidden');$('session').classList.remove('hidden');$('liveTitle').textContent=session.name;$('liveMeta').textContent=session.className+' · '+$('scanMode').value.toUpperCase()+' · Mã phiên: '+session.id;$('liveTotal').textContent=students.length;$('liveDevices').textContent=0;$('localScans').textContent='0';renderCurrent();renderDevices();$('joinUrl').value=makeJoinUrl();$('joinQr').innerHTML='';new QRCode($('joinQr'),{text:$('joinUrl').value,width:140,height:140});['step1','step2','step3'].forEach(x=>$(x).classList.remove('active'));$('step4').classList.add('active');localStorage.setItem('pdss_backend',$('backendUrl').value.trim());postBackend({action:'create',session:{...session,questions,students}});if(backend())pollTimer=setInterval(syncRemote,5000);await loadCameras('cameraSelect');};
-async function syncRemote(){const data=await getBackend('state');if(!data)return;(data.devices||[]).forEach(d=>addDevice(d));(data.events||[]).forEach(ev=>acceptEvent(ev));}
+$('setup').classList.add('hidden');$('session').classList.remove('hidden');$('liveTitle').textContent=session.name;$('liveMeta').textContent=session.className+' · '+$('scanMode').value.toUpperCase()+' · Mã phiên: '+session.id;$('liveTotal').textContent=students.length;$('liveDevices').textContent=0;$('localScans').textContent='0';renderCurrent();renderDevices();$('joinUrl').value=makeJoinUrl();$('joinQr').innerHTML='';new QRCode($('joinQr'),{text:$('joinUrl').value,width:140,height:140});['step1','step2','step3'].forEach(x=>$(x).classList.remove('active'));$('step4').classList.add('active');localStorage.setItem('pdss_backend',$('backendUrl').value.trim());postBackend({action:'create',session:{...session,questions,students}});if(backend())pollTimer=setInterval(syncRemote,1500);await loadCameras('cameraSelect');};
+async function syncRemote(){const data=await getBackend('state');if(!data)return;(data.devices||[]).forEach(d=>addDevice(d));for(const ev of (data.events||[])){acceptEvent(ev);}}
 $('backSetup').onclick=async()=>{await stopScan();$('session').classList.add('hidden');$('setup').classList.remove('hidden');};$('endSession').onclick=async()=>{if(!confirm('Kết thúc phiên kiểm tra?'))return;await stopScan();if(pollTimer)clearInterval(pollTimer);postBackend({action:'end',sessionId:session.id});if(channel)channel.close();session=null;$('session').classList.add('hidden');$('setup').classList.remove('hidden');$('step4').classList.remove('active');$('step1').classList.add('active');};
 $('clearResults').onclick=()=>{if(confirm('Xóa toàn bộ kết quả trên màn hình phiên này?')){results.clear();sessionEvents=[];updateResults();}};
+$('exportScores').onclick=()=>{const rows=[['STT','Ma hoc sinh','Ho ten','Da tra loi','Dung','Sai','Chua tra loi','Diem tren 10','Ti le dung'],...buildStudentScores().map((r,i)=>[i+1,r.id,r.name,r.answered,r.correct,r.wrong,r.unanswered,r.score.toFixed(2),r.rate.toFixed(1)+'%'])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='BANG_DIEM_SMART_SCAN_'+(session?.id||'ketqua')+'.csv';a.click();URL.revokeObjectURL(a.href);};
 $('exportCsv').onclick=()=>{const rows=[['Ma hoc sinh','Ho ten','Cau','Dap an','Dung','Thiet bi','Khu vuc','Thoi gian'],...[...results.values()].map(r=>[r.studentId,r.studentName,r.questionIndex+1,r.answer,r.correct?'1':'0',r.deviceName,r.zone,new Date(r.time).toLocaleString('vi-VN')])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='SMART_SCAN_'+(session?.id||'ketqua')+'.csv';a.click();URL.revokeObjectURL(a.href);};
 async function scannerInit(){ const api=params.get('api'),key=params.get('key');if(api){$('backendUrl').value=api;localStorage.setItem('pdss_backend',api);}if(key){$('apiKey').value=key;localStorage.setItem('pdss_apikey',key);} $('setup').classList.add('hidden');$('scannerView').classList.remove('hidden');$('scannerMeta').textContent='Mã phiên: '+joinSession+' · Thiết bị quét phụ';await loadCameras('joinCameraSelect');$('joinStartCamera').onclick=async()=>{session={id:joinSession};isController=false;await postBackend({action:'device',sessionId:joinSession,deviceId,name:$('joinDeviceName').value,zone:$('joinZone').value});await startScan('joinCameraSelect','joinCameraBox','joinStatus',$('joinDeviceName').value,$('joinZone').value);if(backend())pollTimer=setInterval(async()=>{const d=await getBackend('state');if(d&&Number.isInteger(Number(d.currentQ))){currentQ=Number(d.currentQ);$('joinStatus').textContent='Đang quét câu '+(currentQ+1)+' · '+$('joinDeviceName').value;}},4000);};$('joinStopCamera').onclick=stopScan;}
 if(joinSession){scannerInit();}else{try{const cfg=JSON.parse(localStorage.getItem('pdss_config')||'{}');if(cfg.backendUrl)$('backendUrl').value=cfg.backendUrl;if(cfg.apiKey)$('apiKey').value=cfg.apiKey;if(cfg.cardPrefix)$('cardPrefix').value=cfg.cardPrefix;if(cfg.cardStart)$('cardStart').value=cfg.cardStart;if(cfg.cardFormat)$('cardFormat').value=cfg.cardFormat;}catch(e){}updateSummary();renderQuestions();loadClassStudents();}
