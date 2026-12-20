@@ -62,7 +62,18 @@
 <div class="field"><label>Nội dung câu hỏi</label><textarea id="questionText" rows="2" placeholder="Nhập câu hỏi..."></textarea></div><div class="row"><div class="field"><label>Phương án A</label><input id="a" placeholder="Đáp án A"></div><div class="field"><label>Phương án B</label><input id="b" placeholder="Đáp án B"></div><div class="field"><label>Phương án C</label><input id="c" placeholder="Đáp án C"></div><div class="field"><label>Phương án D</label><input id="d" placeholder="Đáp án D"></div></div>
 <div class="row"><div class="field"><label>Đáp án đúng</label><select id="correct"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="field"><label>Chủ đề / kiến thức</label><input id="topic" placeholder="Đọc hiểu, Tiếng Việt..."></div></div><button class="btn primary" id="addQuestion">＋ Thêm câu hỏi</button><div id="questionList"><p class="sub">Chưa có câu hỏi.</p></div></section>
 <section class="panel"><h2>2. Chọn lớp / nhóm học sinh</h2><p class="sub">Danh sách được tải trực tiếp từ dữ liệu lớp trong PHÚ ĐÌNH EDU. Thẻ QR sử dụng đúng mã học sinh (MaHS), không tự sinh mã thay thế.</p>
-<div class="row"><div class="field"><label>Lớp / nhóm</label><select id="classSelect"><option value="9A4">Lớp 9A4</option><option value="9A1">Lớp 9A1</option><option value="CLB-HSG">CLB học sinh khá giỏi</option><option value="CUSTOM">Nhóm tùy chọn</option></select></div><div class="field"><label>Sĩ số</label><input id="studentCount" type="number" min="1" max="200" value="43"></div></div>
+<div class="row"><div class="field">
+    <label>Lớp / nhóm</label>
+    <select id="classSelect">
+        <option value="">-- Đang tải danh sách lớp --</option>
+    </select>
+</div>
+
+<div class="field">
+    <label>Sĩ số</label>
+    <input id="studentCount" type="number"
+           min="1" max="200" value="0" readonly>
+</div></div>
 <div class="field"><label>Tên phiên kiểm tra</label><input id="sessionName" value="Kiểm tra nhanh – Ngữ văn"></div><div class="field"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><label>Danh sách học sinh của lớp</label><button type="button" class="btn secondary small" id="reloadStudents">↻ Tải lại danh sách</button></div><div id="rosterLoadStatus" class="note">Đang chuẩn bị kết nối dữ liệu lớp...</div><textarea id="studentList" rows="5" readonly placeholder="Danh sách học sinh sẽ hiển thị tại đây sau khi tải từ PHÚ ĐÌNH EDU."></textarea><small class="muted">Mỗi thẻ in ra gồm mã MaHS thật, họ tên và QR chứa chính mã MaHS đó.</small></div></section>
 <section class="panel"><h2>3. Cài đặt thẻ và thiết bị</h2><div class="row"><div class="field"><label>Tiền tố mã thẻ</label><input id="cardPrefix" value="PD"></div><div class="field"><label>Số bắt đầu</label><input id="cardStart" type="number" min="1" value="1"></div></div>
 <div class="row"><div class="field"><label>Độ dài số</label><select id="cardFormat"><option value="6">PD000001</option><option value="4">PD0001</option><option value="3">PD001</option></select></div><div class="field"><label>Chế độ camera</label><select id="scanMode"><option value="single">Một camera</option><option value="multi">Nhiều camera (2–4)</option></select></div></div>
@@ -86,6 +97,14 @@
       value="https://script.google.com/macros/s/AKfycbzbBWgvtIsAl8C-nh_n-vAvZSdVO5Gc8FySWCf2ylTweAJTuT74u7BnXiPSX74jmlit/exec"
       placeholder="Dán URL Web App tại đây">
   </div>
+</div>
+
+<div class="field">
+  <label>Khóa truy cập API (phải trùng trong Apps Script)</label>
+  <input
+    id="apiKey"
+    type="password"
+    placeholder="Nhập khóa API đã đặt trong Apps Script">
 </div>
   <div class="field">
   <label>Khóa truy cập API (phải trùng trong Apps Script)</label>
@@ -140,6 +159,85 @@ function normalizeStudentId(v){return String(v??'').trim().replace(/\\s+/g,'').t
 function cardCode(i){return $('cardPrefix').value.trim().toUpperCase()+String(i).padStart(Number($('cardFormat').value), '0');}
 function parseStudents(){if(loadedRoster.length && loadedRosterClass===$('classSelect').value)return loadedRoster.map(h=>({...h}));const lines=$('studentList').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length&&!$('studentList').readOnly)return lines.map(line=>{const p=line.split(',');return {id:p[0].trim(),name:(p.slice(1).join(',').trim()||'Chưa cập nhật tên')};});return []; }
 async function loadClassStudents(){const cls=$('classSelect').value;const status=$('rosterLoadStatus');if(cls==='CUSTOM'||cls==='CLB-HSG'){loadedRoster=[];loadedRosterClass='';$('studentList').readOnly=false;$('studentList').value='';status.textContent='Nhóm tùy chọn: nhập mỗi dòng theo mẫu Mã học sinh,Họ tên.';updateSummary();return;}status.textContent='⏳ Đang tải danh sách học sinh lớp '+cls+' từ PHÚ ĐÌNH EDU...';$('studentList').value='';loadedRoster=[];loadedRosterClass='';$('studentList').readOnly=true;try{const url=STUDENT_API_URL+'?action=layHocSinhTheoLop&lop='+encodeURIComponent(cls);const response=await fetch(url,{method:'GET',cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!data.success)throw new Error(data.message||'API không trả về dữ liệu thành công.');const rows=Array.isArray(data.hocSinh)?data.hocSinh:[];loadedRoster=rows.map(h=>({id:String(h.maHS||'').trim(),name:String(h.hoTen||'').trim()})).filter(h=>h.id&&h.name);if(!loadedRoster.length)throw new Error('Lớp chưa có học sinh có đủ mã MaHS và họ tên.');loadedRosterClass=cls;$('studentCount').value=loadedRoster.length;$('studentList').value=loadedRoster.map(h=>h.id+','+h.name).join('\n');status.textContent='✓ Đã tải '+loadedRoster.length+' học sinh lớp '+cls+'. Mã thẻ sẽ gắn với đúng MaHS và họ tên trong danh sách.';updateSummary();}catch(err){status.textContent='⚠ Không tải được danh sách lớp '+cls+': '+err.message+'. Hãy thử Tải lại danh sách hoặc kiểm tra quyền truy cập API.';console.error('SMART SCAN load roster:',err);$('studentCount').value=0;updateSummary();}}
+async function loadDanhSachLop() {
+    const select = $('classSelect');
+    const status = $('rosterLoadStatus');
+
+    select.innerHTML = '<option value="">⏳ Đang tải danh sách lớp...</option>';
+
+    try {
+        const url = STUDENT_API_URL +
+            '?action=layDanhSachLop&t=' + Date.now();
+
+        const response = await fetch(url, {
+            method: 'GET',
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error(data.message || 'Không lấy được danh sách lớp');
+        }
+
+        const danhSachLop = Array.isArray(data.danhSachLop)
+            ? data.danhSachLop
+            : [];
+
+        if (!danhSachLop.length) {
+            throw new Error('Không tìm thấy lớp nào trong dữ liệu');
+        }
+
+        select.innerHTML = '<option value="">-- Chọn lớp --</option>';
+
+        danhSachLop.forEach(lop => {
+            const option = document.createElement('option');
+            option.value = lop.id;
+            option.textContent =
+                lop.ten + ' (' + lop.hocSinh + ' học sinh)';
+            select.appendChild(option);
+        });
+
+        // Giữ lại các lựa chọn nhóm đặc biệt
+        const optionCLB = document.createElement('option');
+        optionCLB.value = 'CLB-HSG';
+        optionCLB.textContent = 'CLB học sinh khá giỏi';
+        select.appendChild(optionCLB);
+
+        const optionCustom = document.createElement('option');
+        optionCustom.value = 'CUSTOM';
+        optionCustom.textContent = 'Nhóm tùy chọn';
+        select.appendChild(optionCustom);
+
+        $('studentCount').value = 0;
+
+        if (status) {
+            status.textContent =
+                '✓ Đã tải ' + danhSachLop.length +
+                ' lớp từ dữ liệu PHÚ ĐÌNH EDU.';
+        }
+
+    } catch (error) {
+        select.innerHTML =
+            '<option value="">-- Không tải được danh sách lớp --</option>';
+
+        const option = document.createElement('option');
+        option.value = 'CUSTOM';
+        option.textContent = 'Nhóm tùy chọn';
+        select.appendChild(option);
+
+        if (status) {
+            status.textContent =
+                '⚠ Lỗi tải danh sách lớp: ' + error.message;
+        }
+
+        console.error('SMART SCAN load classes:', error);
+    }
+}
 function renderQuestions(){$('sumQuestions').textContent=questions.length;$('questionList').innerHTML=questions.length?questions.map((q,i)=>`<div class="qitem"><div class="qtop"><strong>Câu ${i+1}. ${esc(q.text)}</strong><button class="btn danger small" onclick="removeQ(${i})">Xóa</button></div><div class="options">${['A','B','C','D'].map(k=>`<div class="opt ${q.correct===k?'correct':''}">${k}. ${esc(q[k.toLowerCase()])}</div>`).join('')}</div><small class="muted">${esc(q.topic||'Chưa phân loại')} · Đáp án: ${q.correct}</small></div>`).join(''):'<p class="sub">Chưa có câu hỏi.</p>';}
 window.removeQ=i=>{questions.splice(i,1);renderQuestions();updateSummary();};
 $('addQuestion').onclick=()=>{const q={text:$('questionText').value.trim(),a:$('a').value.trim(),b:$('b').value.trim(),c:$('c').value.trim(),d:$('d').value.trim(),correct:$('correct').value,topic:$('topic').value.trim()};if(!q.text||!q.a||!q.b||!q.c||!q.d)return alert('Nhập nội dung câu hỏi và đủ 4 phương án.');questions.push(q);['questionText','a','b','c','d','topic'].forEach(x=>$(x).value='');renderQuestions();updateSummary();};
@@ -262,6 +360,35 @@ $('clearResults').onclick=()=>{if(confirm('Xóa toàn bộ kết quả trên mà
 $('exportScores').onclick=()=>{const rows=[['STT','Ma hoc sinh','Ho ten','Da tra loi','Dung','Sai','Chua tra loi','Diem tren 10','Ti le dung'],...buildStudentScores().map((r,i)=>[i+1,r.id,r.name,r.answered,r.correct,r.wrong,r.unanswered,r.score.toFixed(2),r.rate.toFixed(1)+'%'])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='BANG_DIEM_SMART_SCAN_'+(session?.id||'ketqua')+'.csv';a.click();URL.revokeObjectURL(a.href);};
 $('exportCsv').onclick=()=>{const rows=[['Ma hoc sinh','Ho ten','Cau','Dap an','Dung','Thiet bi','Khu vuc','Thoi gian'],...[...results.values()].map(r=>[r.studentId,r.studentName,r.questionIndex+1,r.answer,r.correct?'1':'0',r.deviceName,r.zone,new Date(r.time).toLocaleString('vi-VN')])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='SMART_SCAN_'+(session?.id||'ketqua')+'.csv';a.click();URL.revokeObjectURL(a.href);};
 async function scannerInit(){ const api=params.get('api'),key=params.get('key');if(api){$('backendUrl').value=api;localStorage.setItem('pdss_backend',api);}if(key){$('apiKey').value=key;localStorage.setItem('pdss_apikey',key);} $('setup').classList.add('hidden');$('scannerView').classList.remove('hidden');$('scannerMeta').textContent='Mã phiên: '+joinSession+' · Thiết bị quét phụ';await loadCameras('joinCameraSelect');$('joinStartCamera').onclick=async()=>{session={id:joinSession};isController=false;await postBackend({action:'device',sessionId:joinSession,deviceId,name:$('joinDeviceName').value,zone:$('joinZone').value});await startScan('joinCameraSelect','joinCameraBox','joinStatus',$('joinDeviceName').value,$('joinZone').value);if(backend())pollTimer=setInterval(async()=>{const d=await getBackend('state');if(d&&Number.isInteger(Number(d.currentQ))){currentQ=Number(d.currentQ);$('joinStatus').textContent='Đang quét câu '+(currentQ+1)+' · '+$('joinDeviceName').value;}},4000);};$('joinStopCamera').onclick=stopScan;}
-if(joinSession){scannerInit();}else{try{const cfg=JSON.parse(localStorage.getItem('pdss_config')||'{}');if(cfg.backendUrl)$('backendUrl').value=cfg.backendUrl;if(cfg.apiKey)$('apiKey').value=cfg.apiKey;if(cfg.cardPrefix)$('cardPrefix').value=cfg.cardPrefix;if(cfg.cardStart)$('cardStart').value=cfg.cardStart;if(cfg.cardFormat)$('cardFormat').value=cfg.cardFormat;}catch(e){}updateSummary();renderQuestions();loadClassStudents();}
+if (joinSession) {
+    scannerInit();
+} else {
+    try {
+        const cfg = JSON.parse(
+            localStorage.getItem('pdss_config') || '{}'
+        );
+
+        if (cfg.backendUrl) $('backendUrl').value = cfg.backendUrl;
+        if (cfg.apiKey) $('apiKey').value = cfg.apiKey;
+        if (cfg.cardPrefix) $('cardPrefix').value = cfg.cardPrefix;
+        if (cfg.cardStart) $('cardStart').value = cfg.cardStart;
+        if (cfg.cardFormat) $('cardFormat').value = cfg.cardFormat;
+
+    } catch (e) {
+        console.error('Lỗi đọc cấu hình SMART SCAN:', e);
+    }
+
+    // Khởi tạo giao diện
+    updateSummary();
+    renderQuestions();
+
+    // Gắn sự kiện chọn lớp
+    $('classSelect').onchange = function () {
+        loadClassStudents();
+    };
+
+    // Tải toàn bộ danh sách lớp từ PHÚ ĐÌNH EDU
+    loadDanhSachLop();
+}
 window.addEventListener('beforeunload',()=>{stopScan();if(channel)channel.close();});
 </script></body></html>
